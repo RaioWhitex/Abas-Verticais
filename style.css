@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #e0d7f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  width: 650px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.wrapper h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #111;
+}
+
+.tabs input[type="radio"] {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 20px;
+}
+
+.tab-labels {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  position: relative;
+}
+
+/* Quadrado roxo deslizante */
+.tab-labels::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  background: #6a3de8;
+  border-radius: 10px;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0px);
+}
+
+/* Move o quadrado roxo para cada tab */
+#tab1:checked ~ .tab-labels::before { transform: translateY(0px);   }
+#tab2:checked ~ .tab-labels::before { transform: translateY(51px);  }
+#tab3:checked ~ .tab-labels::before { transform: translateY(102px); }
+#tab4:checked ~ .tab-labels::before { transform: translateY(153px); }
+#tab5:checked ~ .tab-labels::before { transform: translateY(204px); }
+
+.tab-labels label {
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  color: #444;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  margin-bottom: 5px;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+/* Texto branco na tab ativa */
+#tab1:checked ~ .tab-labels label[for="tab1"],
+#tab2:checked ~ .tab-labels label[for="tab2"],
+#tab3:checked ~ .tab-labels label[for="tab3"],
+#tab4:checked ~ .tab-labels label[for="tab4"],
+#tab5:checked ~ .tab-labels label[for="tab5"] {
+  color: #fff;
+}
+
+.tab-labels label:hover {
+  color: #6a3de8;
+}
+
+#tab1:checked ~ .tab-labels label[for="tab1"]:hover,
+#tab2:checked ~ .tab-labels label[for="tab2"]:hover,
+#tab3:checked ~ .tab-labels label[for="tab3"]:hover,
+#tab4:checked ~ .tab-labels label[for="tab4"]:hover,
+#tab5:checked ~ .tab-labels label[for="tab5"]:hover {
+  color: #fff;
+}
+
+.tab-contents {
+  flex: 1;
+  position: relative;
+}
+
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  padding: 10px 15px;
+}
+
+#tab1:checked ~ .tab-contents #content1,
+#tab2:checked ~ .tab-contents #content2,
+#tab3:checked ~ .tab-contents #content3,
+#tab4:checked ~ .tab-contents #content4,
+#tab5:checked ~ .tab-contents #content5 {
+  opacity: 1;
+  pointer-events: all;
+  position: relative;
+}
+
+.content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+.content p {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.8;
+  text-align: justify;
+} 
